@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lidya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Opening screen */
+#opening {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#opening button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Main content */
+.container {
+    display: none;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 350px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ccc;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Opening -->
+<div id="opening">
+    <h1>Hai Lidya ❤️</h1>
+    <p>Aku ada sesuatu buat kamu...</p>
+    <button onclick="start()">Buka 💌</button>
+</div>
+
+<!-- Main -->
+<div class="container" id="main">
+    <h2>Ini buat kamu 😚</h2>
+
+    <div class="card">
+        <img src="lidya.jpg">
+        <p>
+            Dari sekian banyak hal di dunia ini,  
+            aku paling bersyukur ketemu kamu ❤️
+        </p>
+
+        <h3>Kamu sayang aku ga? 😳</h3>
+
+        <button class="yes" onclick="yes()">Sayang ❤️</button>
+        <button class="no" onmouseover="moveButton(this)">Engga 😝</button>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function start() {
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    document.getElementById("music").play();
+}
+
+function yes() {
+    alert("Aku juga sayang banget sama kamu Lidya ❤️🥺");
+}
+
+/* tombol kabur */
+function moveButton(btn) {
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+/* hearts animation */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
